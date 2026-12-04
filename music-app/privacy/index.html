@@ -18,12 +18,12 @@
   </header>
   <main class="shell prose">
     <h1>Privacy Policy</h1>
-    <p class="status">Last updated <time datetime="2026-11-25">November 25, 2026</time>.</p>
+    <p class="status">Last updated <time datetime="2026-12-05">December 5, 2026</time>.</p>
     <p>This policy applies to MarxTone for iPhone and iPad, its pages on this site, and requests you send to support. For questions about privacy, access, correction, or deletion, contact the developer at <a href="mailto:danisurazov073@gmail.com">danisurazov073@gmail.com</a>.</p>
 
     <h2 id="device">Personal library on your device</h2>
     <p>When you import audio, MarxTone reads the files you select in the system picker and saves local copies. App data can include track names, artists, artwork, indexes of selected folders, playlists, ratings, your queue, playback position, and settings. MarxTone uses these data to display your collection, play music, and restore your state. Local playback works without an app account. Your personal library is stored on your device and in any backup or cloud location you choose.</p>
-    <p>Track ratings and recent plays help recommend catalog music on your device. To delete listening history, open <strong>Music → Menu → History</strong> and choose <strong>Clear listening history</strong>. Catalog recommendations use ratings and listening history for catalog tracks.</p>
+    <p>MarxTone suggests music on your device using track ratings, listening activity, artist names from imported files, and your choices for tracks, genres, and moods. To delete listening history, open <strong>Music → Menu → History</strong> and choose <strong>Clear listening history</strong>. In <strong>For you → Recommendation settings</strong>, you can reset recommendation choices or turn autoplay for similar tracks on or off. The separate <a href="#catalog-counts">Contribute to Popular</a> setting controls sharing of eligible public track ratings and plays.</p>
     <p>Lyrics from an <code>.lrc</code> file you choose are stored on the device for display with the track. You can replace or remove them on the Lyrics screen. The contents remain separate from analytics and manual library exports.</p>
     <p>Imported audio, lyrics, the database, and settings may be included in a device backup or transfer to another iPhone or iPad, depending on system settings and your choices. MarxTone excludes downloaded catalog and cloud audio, incomplete downloads, and cached artwork from system backups. You may need to download those tracks again after a transfer.</p>
     <p>When exporting manually, you choose where to save the file. A library backup can contain tracks, playlists, the queue, and playback position, and some export types include recovery history. The backup and the separately exported diagnostic report are unencrypted files. A diagnostic report is shared only if you choose to send it.</p>
@@ -38,11 +38,21 @@
     </ul>
     <p>Requests for personal files go from your device to the provider you select. Account and session data operate the connection. File details operate your library. Personal audio, cloud account information, and data obtained through Google APIs are excluded from product analytics and advertising.</p>
 
+    <h2 id="personal-servers">Personal servers</h2>
+    <p>When you add a personal server, MarxTone uses the address and credentials you provide to read folder listings, track details, and audio from that server or bucket. Requests go directly from your device to the selected server. On iPhone and iPad the app stores connection credentials in the device's Keychain. The server index and saved copies stay on the device in storage excluded from device backups.</p>
+    <p>WebDAV, OpenSubsonic, and S3 connections use HTTPS. SFTP uses SSH and checks the configured server key. SMB uses the SMB 2 or SMB 3 protocol on your network. Product analytics exclude server addresses, file paths, and connection credentials.</p>
+
     <h2 id="online">Online catalog and website</h2>
     <p>MarxTone connects to catalog publishers and file hosts for updates, artwork, streaming, and downloads. Those services can receive your IP address, request time, requested resource, and technical headers. The track details show the source when it is available. File hosts handle these requests under their own policies.</p>
+    <p>During playback on Wi-Fi, MarxTone can request audio for an upcoming eligible catalog track. The app keeps the prepared audio temporarily in memory. An offline download is a separate action.</p>
     <p>GitHub Pages hosts the MarxTone website and processes technical visit data. These pages contain no analytics scripts, forms, or ads. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
     <p>Some catalog tracks link to lyrics on a publisher's website. MarxTone matches the link to the catalog track on your device. When you open a link, the system browser connects to the publisher, which receives standard visit data. The lookup uses the public catalog track details.</p>
     <p>Advertising and subscriptions are disabled in this version.</p>
+
+    <h2 id="catalog-counts">Shared catalog counts</h2>
+    <p><strong>Settings → Privacy and analytics → Contribute to Popular</strong> lets you share reactions and qualifying plays of eligible public Wikimedia tracks. This switch starts off. When it is on, MarxTone sends the public track identifier, the action, and a random installation identifier to our service on Cloudflare. A play qualifies after 30 seconds of listening, or halfway through a track shorter than a minute. This setting is separate from Google Analytics and crash reporting. These counts cover only eligible public catalog tracks.</p>
+    <p>The service stores a separate hash for each track and installation to replace a vote and avoid counting repeated plays. It keeps the current vote and the latest ten-minute play interval for that pairing while the service maintains the counts. Cloudflare processes network request data and applies temporary request limits. The public Popular section shows total counts by track.</p>
+    <p>Turning off sharing stops future contributions and clears events waiting to be sent. Totals already counted remain on the service. With sharing on, you can change or remove a vote from the same installation using the track’s reaction controls. Use the privacy contact above for requests about information already received.</p>
 
     <h2 id="analytics">On-device analytics journal</h2>
     <p>The journal is off by default. In <strong>Settings → Privacy and analytics → Data collection and sharing</strong>, use <strong>Record events</strong> under <strong>Local analytics</strong> to enable logging on your device. The journal stores action, source, and outcome categories, elapsed-time ranges, a random event number, and the UTC date. It stays on the device.</p>
@@ -58,11 +68,13 @@
     <h2 id="control">Storage, disconnection, and removal</h2>
     <ul>
       <li>Disconnect a cloud source in MarxTone to stop using the connection. You can also revoke access in the provider's settings. Local copies and related track details may remain.</li>
+      <li>Disconnect a personal server from its menu under <strong>Personal servers</strong> to remove the saved connection and its index. Manage remaining local copies in Storage.</li>
+      <li>Turn off <a href="#catalog-counts">Contribute to Popular</a> in Privacy and analytics to stop sharing reactions and plays.</li>
       <li>Use Storage to remove downloaded copies. Deleting a copy in MarxTone leaves the original with the provider.</li>
       <li>Device backups and manually exported files may remain after you remove app data. Manage them in system settings or in the location you chose for export.</li>
     </ul>
     <p>Local files and settings remain while needed for the features you use or until you remove them. The app or operating system may delete artwork, partial downloads, and other temporary data. Use your cloud provider's settings to manage files held by that provider.</p>
-    <p>Network transfers use HTTPS. Access to a copy saved outside the player depends on the location you choose and its permissions.</p>
+    <p>Access to a copy saved outside the player depends on the location you choose and its permissions.</p>
 
     <h2 id="support-data">Support correspondence and data requests</h2>
     <p>When you contact support, the developer receives your email address, message, and any attachments you send. This information is used to respond, diagnose a problem, or review a rights notice. Correspondence is retained while needed to handle your request and meet applicable obligations.</p>
